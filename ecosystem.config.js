@@ -4,7 +4,7 @@ module.exports = {
       name: "petra-facedetection",
       script: "main.py",
       interpreter: "python",
-      cwd: "C:\\Users\\edu_c\\Documents\\eduardo-segel\\Petra\\petra-facedetection",
+      cwd: __dirname,
       restart_delay: 5000,
       max_restarts: 10,
       autorestart: true,

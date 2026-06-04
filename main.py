@@ -176,6 +176,7 @@ def main():
                     best_frame = frame.copy()
                     best_face = face_rect
 
+                elapsed = now - face_detected_at
                 # Guardar después de DETECTION_DELAY segundos quieto
                 if elapsed >= DETECTION_DELAY and best_frame is not None:
                     capture_face(best_frame, best_face)

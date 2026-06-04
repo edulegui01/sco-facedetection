@@ -176,13 +176,6 @@ def main():
                     best_frame = frame.copy()
                     best_face = face_rect
 
-                # Dibujar rectángulo
-                elapsed = now - face_detected_at
-                color = (0, 255, 0) if elapsed >= 1.0 else (0, 200, 255)
-                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
-                cv2.putText(frame, f"Quieto... {elapsed:.1f}s", (x, y - 10),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
-
                 # Guardar después de DETECTION_DELAY segundos quieto
                 if elapsed >= DETECTION_DELAY and best_frame is not None:
                     capture_face(best_frame, best_face)
@@ -205,9 +198,6 @@ def main():
                         best_frame = None
                         best_face = None
 
-            cv2.imshow("Petra - Face Detection", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
 
     cap.release()
     cv2.destroyAllWindows()
